@@ -187,7 +187,7 @@ class DrumViewModel(app: Application) : AndroidViewModel(app) {
                 if (customSnapshot[it.id] != null) {
                     try { samples[it.id] = readSample(it.id) } catch (e: Exception) { }
                 }
-                engine.setSound(it.id, renderPad(it.id, snapshot[it.id]))
+                engine.setSound(it.id, renderPad(it.id, snapshot[it.id], it.type))
             }
         }
     }
@@ -462,10 +462,10 @@ class DrumViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------- custom WAV sounds ----------
 
-    private fun renderPad(id: Int, p: SoundParams): ShortArray {
+    private fun renderPad(id: Int, p: SoundParams, type: PadType? = null): ShortArray {
         val sample = samples[id]
         return if (sample != null) DrumSynth.renderSample(sample, p)
-        else DrumSynth.render(pads[id].type, p)
+        else DrumSynth.render(type ?: pads[id].type, p)
     }
 
     /** Loads a .wav picked by the user onto a pad. */
